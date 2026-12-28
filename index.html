@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IPv4 子网划分 · Subnet Sketch</title>
+    <meta
+      name="description"
+      content="拖动前缀长度，或点任意一位翻转 0 和 1。观察网络地址、广播地址与主机范围如何变化。"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 32 32"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linejoin="round"
+          fill="none"
+        >
+          <rect x="11" y="5" width="10" height="7" rx="1" />
+          <path d="M16 12v5M8 21v-4h16v4" />
+          <rect x="4" y="21" width="8" height="6" rx="1" />
+          <rect x="20" y="21" width="8" height="6" rx="1" /></svg
+        >Subnet Sketch
+      </div>
+      <a href="https://github.com/Gougou6767/Subnet-Sketch">GitHub ↗</a>
+    </header>
+    <main>
+      <div class="intro">
+        <div class="tag">408　/　计算机网络</div>
+        <h1>IPv4 子网划分</h1>
+        <p>拖动前缀长度，或点任意一位翻转 0 和 1。观察网络地址、广播地址与主机范围如何变化。</p>
+      </div>
+      <form class="panel">
+        <div class="fields">
+          <label class="grow"
+            >地址 / 前缀长度<input
+              id="input"
+              value="192.0.2.130/26"
+              autocomplete="off"
+              spellcheck="false"
+          /></label>
+          <button class="primary">计算子网</button>
+          <label class="grow"
+            >前缀长度 <output id="prefix" class="mono">/26</output
+            ><input type="range" id="slider" min="0" max="32" value="26"
+          /></label>
+        </div>
+        <div class="presets">
+          <small>例题</small><button type="button" id="normal">普通子网 /26</button>
+          <button type="button" id="pair">点对点 /31</button
+          ><button type="button" id="single">主机路由 /32</button>
+        </div>
+        <p role="alert"></p>
+      </form>
+      <section class="panel dark">
+        <div class="row between">
+          <h2 id="address" class="mono"></h2>
+          <small id="legend"></small>
+        </div>
+        <div id="bits"></div>
+        <p id="math"></p>
+      </section>
+      <section class="panel">
+        <div class="stats" id="stats" role="status"></div>
+        <p class="note" id="detail"></p>
+      </section>
+      <section class="panel">
+        <div class="row between">
+          <h2>等分成两个子网</h2>
+          <button id="parent">返回上一级</button>
+        </div>
+        <div class="row" id="children"></div>
+      </section>
+    </main>
+    <footer class="row between">
+      <span>在浏览器本地计算，无需联网。</span
+      ><a href="https://gougou6767.github.io/408-Study-Studio/">408 研习室 ↗</a>
+    </footer>
+    <script src="model.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
