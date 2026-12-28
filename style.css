@@ -349,3 +349,55 @@ footer {
     flex-basis: 100%;
   }
 }
+.modes {
+  margin: 0 0 18px;
+  gap: 8px;
+}
+#training {
+  max-width: 780px;
+  margin: 0 auto 18px;
+}
+#prompt {
+  margin: 20px 0;
+}
+#answers {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+#answers button {
+  font-size: 16px;
+  text-align: left;
+  padding: 12px 16px;
+}
+#answers button:disabled {
+  opacity: 1;
+  color: var(--muted);
+}
+#answers button.right {
+  color: #075f45;
+  border-color: #128765;
+  background: #e5f9ed;
+}
+#answers button.wrong {
+  color: #913412;
+  border-color: #d06f3a;
+  background: #fff2e9;
+}
+#feedback {
+  background: var(--page);
+  border-radius: 12px;
+  margin: 14px 0;
+  padding: 16px;
+}
+#feedback p {
+  margin-bottom: 12px;
+  color: var(--ink);
+  line-height: 1.8;
+}
+#training [tabindex='-1']:focus {
+  outline: 0;
+}
+[hidden] {
+  display: none !important;
+}

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>IPv4 子网划分 · Subnet Sketch</title>
+    <title>考研 408 · 计算机网络 · IPv4 子网划分 · Subnet Sketch</title>
     <meta
       name="description"
       content="拖动前缀长度，或点任意一位翻转 0 和 1。观察网络地址、广播地址与主机范围如何变化。"
@@ -31,51 +31,74 @@
     </header>
     <main>
       <div class="intro">
-        <div class="tag">408　/　计算机网络</div>
+        <div class="tag">考研 408　/　计算机网络</div>
         <h1>IPv4 子网划分</h1>
         <p>拖动前缀长度，或点任意一位翻转 0 和 1。观察网络地址、广播地址与主机范围如何变化。</p>
       </div>
-      <form class="panel">
-        <div class="fields">
-          <label class="grow"
-            >地址 / 前缀长度<input
-              id="input"
-              value="192.0.2.130/26"
-              autocomplete="off"
-              spellcheck="false"
-          /></label>
-          <button class="primary">计算子网</button>
-          <label class="grow"
-            >前缀长度 <output id="prefix" class="mono">/26</output
-            ><input type="range" id="slider" min="0" max="32" value="26"
-          /></label>
+      <div class="row modes">
+        <button id="experiment">考点推演</button>
+        <button id="review">408 自测 · 3 题</button>
+      </div>
+      <section id="training" class="panel" hidden>
+        <div class="row between"><b class="tag" id="counter"></b><small id="score"></small></div>
+        <h2 tabindex="-1" id="prompt"></h2>
+        <div id="answers"></div>
+        <div id="feedback" hidden>
+          <p tabindex="-1" id="explanation"></p>
+          <button id="replay">载入本题推演 →</button>
         </div>
-        <div class="presets">
-          <small>例题</small><button type="button" id="normal">普通子网 /26</button>
-          <button type="button" id="pair">点对点 /31</button
-          ><button type="button" id="single">主机路由 /32</button>
-        </div>
-        <p role="alert"></p>
-      </form>
-      <section class="panel dark">
         <div class="row between">
-          <h2 id="address" class="mono"></h2>
-          <small id="legend"></small>
+          <button id="backQuestion">上一题</button>
+          <button id="again">再练一轮</button>
+          <button class="primary" id="forwardQuestion">下一题</button>
         </div>
-        <div id="bits"></div>
-        <p id="math"></p>
+        <p class="note">
+          原创单选题 · 点击选项即判分。切换到推演后，点「408 自测」可继续作答。刷新页面重置本轮。
+        </p>
       </section>
-      <section class="panel">
-        <div class="stats" id="stats" role="status"></div>
-        <p class="note" id="detail"></p>
-      </section>
-      <section class="panel">
-        <div class="row between">
-          <h2>等分成两个子网</h2>
-          <button id="parent">返回上一级</button>
-        </div>
-        <div class="row" id="children"></div>
-      </section>
+      <div id="simulation">
+        <form class="panel">
+          <div class="fields">
+            <label class="grow"
+              >地址 / 前缀长度<input
+                id="input"
+                value="192.0.2.130/26"
+                autocomplete="off"
+                spellcheck="false"
+            /></label>
+            <button class="primary">计算子网</button>
+            <label class="grow"
+              >前缀长度 <output id="prefix" class="mono">/26</output
+              ><input type="range" id="slider" min="0" max="32" value="26"
+            /></label>
+          </div>
+          <div class="presets">
+            <small>例题</small><button type="button" id="normal">普通子网 /26</button>
+            <button type="button" id="pair">点对点 /31</button
+            ><button type="button" id="single">主机路由 /32</button>
+          </div>
+          <p role="alert"></p>
+        </form>
+        <section class="panel dark">
+          <div class="row between">
+            <h2 id="address" class="mono"></h2>
+            <small id="legend"></small>
+          </div>
+          <div id="bits"></div>
+          <p id="math"></p>
+        </section>
+        <section class="panel">
+          <div class="stats" id="stats" role="status"></div>
+          <p class="note" id="detail"></p>
+        </section>
+        <section class="panel">
+          <div class="row between">
+            <h2>等分成两个子网</h2>
+            <button id="parent">返回上一级</button>
+          </div>
+          <div class="row" id="children"></div>
+        </section>
+      </div>
     </main>
     <footer class="row between">
       <span>在浏览器本地计算，无需联网。</span
@@ -83,5 +106,7 @@
     </footer>
     <script src="model.js"></script>
     <script src="app.js"></script>
+    <script src="questions.js"></script>
+    <script src="quiz.js"></script>
   </body>
 </html>

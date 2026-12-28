@@ -31,3 +31,13 @@ test('all prefix lengths contain their input address', () => {
   for (const x of ['1/8', '01.2.3.4/3', '0.0.0.0/33', '1.2.3.256/0', '1.2.3.4//1', '1.2.3.4/'])
     assert.throws(() => subnet(x));
 });
+
+test('408 练习与推演参数一致', () => {
+  const quiz = require('./questions.js');
+  const [a, b, c] = quiz.map((q) => subnet(...q.params));
+  assert.ok(b.hosts >= 50 && b.size / 2 - 2 < 50);
+  assert.deepEqual(
+    quiz.map((q) => q.options[q.key]),
+    [dotted(a.base), '/' + b.bits, c.last],
+  );
+});
